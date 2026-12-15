@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Έκθεση Ελέγχου #2026-ΘΕΑΤΡΟ</title>
+<meta property="og:title" content="Έκθεση Ελέγχου: Ανεκπλήρωτη Υπόσχεση 🎭">
+<meta property="og:description" content="Εντοπίστηκε σοβαρό εύρημα. Απαιτείται η άμεση συμβολή σου.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e6; --card:#fffdf8; --ink:#1c2230; --muted:#6b6f7a; --line:#e6ddca;
+    --accent:#d9481f; --ok:#16875a; --okbg:#e7f6ee; --blue:#2459c9; --gold:#f2b632;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:'Commissioner',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink); min-height:100dvh; overflow-x:hidden;
+    background:
+      linear-gradient(var(--paper),var(--paper)) padding-box,
+      var(--paper);
+    background-image:
+      linear-gradient(rgba(28,34,48,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,34,48,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-tap-highlight-color:transparent;
+    display:flex; justify-content:center; padding:18px 14px 90px;
+  }
+  .wrap{width:100%; max-width:520px}
+
+  /* progress */
+  .top{display:flex; align-items:center; gap:10px; margin:4px 4px 12px; font-family:'Roboto Mono',monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .bar{flex:1; height:8px; background:#e9e1cf; border-radius:99px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:99px; transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; position:relative;
+    box-shadow:0 1px 0 #fff inset, 0 24px 50px -28px rgba(28,34,48,.45);
+    padding:26px 22px 24px; overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:6px;
+    background:repeating-linear-gradient(135deg,var(--accent) 0 12px,var(--ink) 12px 24px)}
+
+  .screen{display:none}
+  .screen.active{display:block; animation:in .45s cubic-bezier(.2,.9,.3,1)}
+  @keyframes in{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+  .kicker{font-family:'Roboto Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-top:6px}
+  h1{font-size:27px; line-height:1.18; margin:.35em 0 .45em; font-weight:800; letter-spacing:-.01em}
+  h2{font-size:22px; line-height:1.25; margin:.35em 0 .5em; font-weight:800}
+  p{line-height:1.58; color:#353b48; margin:.55em 0}
+  .small{font-size:13px; color:var(--muted)}
+  .fine{font-size:11.5px; color:var(--muted); margin-top:18px; font-style:italic}
+  ol.rules{margin:.6em 0; padding-left:1.3em; line-height:1.6; color:#353b48}
+
+  /* buttons */
+  .btns{display:flex; flex-direction:column; gap:12px; margin-top:22px}
+  .btn{
+    appearance:none; font:inherit; font-weight:700; font-size:16px; line-height:1.25;
+    padding:14px 18px; border-radius:14px; cursor:pointer; text-align:center;
+    color:var(--ink); background:#fff; border:2px solid var(--ink); box-shadow:0 3px 0 var(--ink);
+    transition:transform .18s, background .2s, color .2s, opacity .3s, box-shadow .15s, font-size .25s, padding .25s;
+    touch-action:manipulation; user-select:none; -webkit-user-select:none; position:relative;
+  }
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--ink)}
+  .btn.primary{background:var(--ink); color:#fff}
+  .btn.right{background:var(--ok)!important; border-color:var(--ok)!important; color:#fff!important; box-shadow:0 3px 0 #0d5d3d!important}
+  .btn.floating{position:fixed; z-index:60; margin:0; width:auto!important; max-width:78vw; white-space:normal;
+    transition:left .28s cubic-bezier(.3,1.5,.5,1), top .28s cubic-bezier(.3,1.5,.5,1), transform .2s, opacity .3s}
+  .btn.sleepy{transform:rotate(-8deg); opacity:.7; background:#eef0f7}
+  .btn.fall{animation:fall 1.1s cubic-bezier(.5,0,.9,.6) forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(70deg); opacity:.3}}
+  .btn.poof{animation:poof .4s forwards}
+  @keyframes poof{to{transform:scale(0); opacity:0}}
+  .btn.rejected{color:#9aa0aa; border-color:#c9ccd3; box-shadow:0 3px 0 #c9ccd3; text-decoration:line-through; background:#f4f4f6}
+  .btn.ghosting{opacity:.12; transform:scale(.96); pointer-events:none}
+  .btn.wiggle{animation:wiggle .4s}
+  @keyframes wiggle{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .stamp{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-9deg) scale(2.4); opacity:0;
+    font-family:'Roboto Mono',monospace; font-weight:700; font-size:15px; letter-spacing:.12em; color:var(--accent);
+    border:3px solid var(--accent); padding:3px 10px; border-radius:6px; background:rgba(255,253,248,.85); white-space:nowrap;
+    animation:stamp .35s cubic-bezier(.2,1.6,.4,1) forwards; pointer-events:none; text-decoration:none;
+  }
+  @keyframes stamp{to{transform:translate(-50%,-50%) rotate(-9deg) scale(1); opacity:1}}
+  .ph{visibility:hidden}
+
+  /* feedback */
+  .feedback{display:none; margin-top:20px; background:var(--okbg); border:1.5px solid #b5e2cb; border-radius:16px; padding:16px 16px 14px; animation:in .4s}
+  .feedback.show{display:block}
+  .feedback b{color:var(--ok)}
+  .feedback .btn{margin-top:12px; width:100%}
+
+  /* exhibits */
+  .exhibit{border:1.5px dashed #cfc4ab; border-radius:14px; padding:14px; margin:14px 0 4px; background:#fffaf0}
+  .exhibit .lbl{font-family:'Roboto Mono',monospace; font-size:10.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:8px}
+  .board{background:#10151f; color:#fff; border-radius:12px; padding:14px; font-family:'Roboto Mono',monospace; text-align:center}
+  .board .big{font-size:30px; font-weight:700; color:var(--gold); letter-spacing:.08em}
+  .board .row{display:flex; justify-content:space-between; font-size:12.5px; opacity:.85; margin-top:8px}
+  .bars{display:grid; gap:10px}
+  .barrow{display:grid; grid-template-columns:118px 1fr 44px; align-items:center; gap:8px; font-size:13.5px}
+  .barrow .track{height:18px; background:#efe8d8; border-radius:6px; overflow:hidden}
+  .barrow .fill{height:100%; width:0; border-radius:6px; transition:width 1.2s .3s cubic-bezier(.2,.9,.3,1)}
+  .screen.active .fill{width:var(--w)}
+  .barrow b{font-family:'Roboto Mono',monospace; text-align:right}
+  table.ledger{width:100%; border-collapse:collapse; font-size:14px}
+  table.ledger td{padding:8px 4px; border-bottom:1px solid #ece3d0}
+  table.ledger td:last-child{text-align:right; font-family:'Roboto Mono',monospace; font-weight:700}
+  table.ledger tr.total td{border-bottom:none; border-top:2px solid var(--ink); color:var(--accent)}
+  .receipt{font-family:'Roboto Mono',monospace; font-size:13px; background:#fff; border-radius:6px; padding:14px 14px 10px; box-shadow:0 1px 4px rgba(0,0,0,.08); max-width:330px; margin:0 auto;
+    -webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) bottom/14px 100% repeat-x; mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x}
+  .receipt .c{text-align:center; font-weight:700}
+  .receipt .l{display:flex; justify-content:space-between; gap:10px; padding:3px 0}
+  .receipt hr{border:none; border-top:1px dashed #bbb; margin:8px 0}
+  .bad{color:var(--accent); font-weight:700}
+
+  /* form */
+  .field{margin-top:18px}
+  .field > label, .field .q{display:block; font-weight:800; font-size:15px; margin-bottom:8px}
+  .field .hint{font-size:12.5px; color:var(--muted); margin:-4px 0 8px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{appearance:none; font:inherit; font-size:14px; font-weight:600; padding:9px 12px; border-radius:999px; border:1.5px solid #d6ccb6; background:#fff; color:var(--ink); cursor:pointer; touch-action:manipulation; transition:all .15s}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  input[type=text], input[type=date], input[type=time], input[type=tel], textarea{
+    width:100%; font:inherit; font-size:16px; padding:12px 14px; border-radius:12px; border:1.5px solid #d6ccb6; background:#fff; color:var(--ink); outline:none;
+  }
+  input:focus, textarea:focus{border-color:var(--ink); box-shadow:0 0 0 3px rgba(28,34,48,.1)}
+  textarea{min-height:80px; resize:vertical}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .at{position:relative}
+  .at span{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-weight:700}
+  .at input{padding-left:32px}
+  .actions{display:flex; gap:10px; margin-top:24px; align-items:center}
+  .actions .btn.primary{flex:1}
+  .actions .btn.cancel{font-size:13px; padding:10px 12px; box-shadow:0 2px 0 var(--ink)}
+
+  /* done */
+  .bigstamp{display:inline-block; font-family:'Roboto Mono',monospace; font-weight:700; font-size:22px; letter-spacing:.14em; color:var(--ok); border:4px solid var(--ok); border-radius:10px; padding:6px 16px; transform:rotate(-6deg); margin:8px 0 6px; animation:stamp2 .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes stamp2{from{transform:rotate(-6deg) scale(3); opacity:0}}
+  .summary{background:#fffaf0; border:1.5px dashed #cfc4ab; border-radius:14px; padding:12px 14px; margin-top:14px}
+  .summary .l{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid #efe6d3; font-size:14px}
+  .summary .l:last-child{border-bottom:none}
+  .summary .l span:first-child{color:var(--muted)}
+  .summary .l span:last-child{font-weight:700; text-align:right}
+  .warn{background:#fff1ea; border:1.5px solid #f3c2ad; border-radius:14px; padding:14px; margin-top:16px}
+
+  /* toast */
+  #toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,30px); opacity:0; z-index:80;
+    background:var(--ink); color:#fff; padding:11px 16px; border-radius:14px; font-size:14.5px; font-weight:600; max-width:88vw; text-align:center;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.5); transition:all .3s cubic-bezier(.2,1.4,.4,1); pointer-events:none}
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="top"><span id="stepLbl">Εισαγωγή</span><div class="bar"><i id="barFill"></i></div></div>
+  <div class="card">
+
+    <!-- 0: INTRO -->
+    <section class="screen" data-label="Εισαγωγή">
+      <div class="kicker">Εμπιστευτικό · Έκθεση #2026-ΘΕΑΤΡΟ</div>
+      <h1><span id="hello">Γεια σου!</span> Έχουμε ένα θέμα. 🧾</h1>
+      <p>Σύμφωνα με τα στοιχεία μας, κάποια στιγμή μέσα στο 2026 δόθηκε <b>προφορική υπόσχεση για ομαδική έξοδο στο θέατρο</b>. Μέχρι σήμερα, η υπόσχεση παραμένει <b>ανεκπλήρωτη</b>.</p>
+      <p>Ως επαγγελματίας του auditing, σίγουρα αντιλαμβάνεσαι τη σοβαρότητα του ευρήματος. Γι' αυτό ετοιμάσαμε έναν σύντομο έλεγχο.</p>
+      <ol class="rules">
+        <li>Οι λάθος απαντήσεις δεν γίνονται δεκτές.</li>
+        <li>Εννοούμε <i>κυριολεκτικά</i> δεν γίνονται δεκτές.</li>
+        <li>Βλέπε κανόνα 1.</li>
+      </ol>
+      <div class="btns">
+        <button class="btn primary" data-act>Ξεκινάμε τον έλεγχο 📋</button>
+        <button class="btn" data-wrong="runaway" data-taunt="Ξυπνάς χαράματα. Έχεις χρόνο. ⏰|Το πρόγραμμά σου το ελέγξαμε. Είσαι ελεύθερη.|Κανένας ελεγκτής δεν φεύγει στη μέση!">Δεν έχω χρόνο, sorry</button>
+      </div>
+      <div class="fine">* Οποιαδήποτε ομοιότητα με πραγματικά πρόσωπα, αγώνες βόλεϊ και πιτσαρίες είναι απολύτως σκόπιμη.</div>
+    </section>
+
+    <!-- 1: VOLLEY WIN -->
+    <section class="screen" data-label="Εύρημα 1/6">
+      <div class="kicker">Εύρημα #1 · Ο Αγώνας</div>
+      <h2>Ποια ήρθε στον αγώνα μας βόλεϊ, και κερδίσαμε;</h2>
+      <div class="exhibit">
+        <div class="lbl">Τεκμήριο Α · Πίνακας αποτελεσμάτων</div>
+        <div class="board">
+          <div class="big">ΝΙΚΗ 🏆</div>
+          <div class="row"><span>Θεατές VIP: 1</span><span>Γούρι: ενεργό ✅</span></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-act>Εγώ, το γούρι σας 🍀</button>
+        <button class="btn" data-wrong="runaway" data-taunt="Σε είδαμε στην εξέδρα. Έχουμε μάρτυρες. 👀|Η μνήμη σου είναι καλύτερη απ' όσο νομίζεις.|Αρνείσαι τα στοιχεία; Κακή πρακτική ελέγχου.">Δεν θυμάμαι, δεν ήμουν εγώ</button>
+      </div>
+      <div class="feedback"><b>✓ Σωστά!</b> Καταγράφηκε ως <i>«Κρίσιμος Παράγοντας Επιτυχίας #1»</i>. Η ομάδα σε ευχαριστεί. Ο αντίπαλος όχι.
+        <button class="btn primary" data-next>Επόμενο εύρημα →</button></div>
+    </section>
+
+    <!-- 2: VOLLEY LOSS -->
+    <section class="screen" data-label="Εύρημα 2/6">
+      <div class="kicker">Εύρημα #2 · Η Ήττα</div>
+      <h2>Την επόμενη εβδομάδα δεν ήρθες. Και χάσαμε. Ποιος φταίει;</h2>
+      <div class="exhibit">
+        <div class="lbl">Τεκμήριο Β · Ποσοστό νικών</div>
+        <div class="bars">
+          <div class="barrow"><span>Με εσένα 🙋‍♀️</span><div class="track"><div class="fill" style="--w:100%; background:var(--ok)"></div></div><b>100%</b></div>
+          <div class="barrow"><span>Χωρίς εσένα 🫥</span><div class="track"><div class="fill" style="--w:2%; background:var(--accent)"></div></div><b>0%</b></div>
+        </div>
+        <p class="small" style="margin-top:10px">Συσχέτιση: 1,00. Ρωτήσαμε στατιστικό και μας είπε «σίγουρα αιτιότητα».</p>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-act>Εγώ. Συγγνώμη, ομάδα 😔</button>
+        <button class="btn" data-wrong="shrink" data-end="Η απάντηση αφαιρέθηκε ως «μη τεκμηριωμένη». 🗑️">Η ομάδα, που έπαιξε χάλια</button>
+      </div>
+      <div class="feedback"><b>✓ Ανάληψη ευθύνης: καταγράφηκε.</b> Η συγγνώμη έγινε δεκτή, υπό τον όρο ότι θα έρθεις στον επόμενο αγώνα. Δεν θέλουμε να χάσουμε κι άλλο.
+        <button class="btn primary" data-next>Επόμενο εύρημα →</button></div>
+    </section>
+
+    <!-- 3: BASKETBALL -->
+    <section class="screen" data-label="Εύρημα 3/6">
+      <div class="kicker">Εύρημα #3 · Αθλητικό Παρελθόν</div>
+      <h2>Μας είπες ότι έπαιζες μπάσκετ. Ερώτηση: ποιο άθλημα είναι το καλύτερο;</h2>
+      <p class="small">Απάντησε με ειλικρίνεια. Το σύστημα κάνει αυτόματη διόρθωση.</p>
+      <div class="btns">
+        <button class="btn primary" data-act>Βόλεϊ 🏐</button>
+        <button class="btn" data-wrong="swap">Μπάσκετ 🏀</button>
+      </div>
+      <div class="feedback"><b>✓ Σωστό!</b> Το μπάσκετ το δοκίμασες, άσε τώρα να δούμε το βόλεϊ τι μπορεί να κάνει. 😌
+        <button class="btn primary" data-next>Επόμενο εύρημα →</button></div>
+    </section>
+
+    <!-- 4: EARLY BIRD -->
+    <section class="screen" data-label="Εύρημα 4/6">
+      <div class="kicker">Εύρημα #4 · Ωράριο Λειτουργίας</div>
+      <h2>Ξυπνάς από τα χαράματα. Αυτό σημαίνει ότι δεν μπορείς να βγεις βράδυ;</h2>
+      <div class="exhibit">
+        <div class="lbl">Τεκμήριο Γ · Υπολογισμός ελεγκτή</div>
+        <table class="ledger">
+          <tr><td>Ξύπνημα</td><td>πολύ νωρίς 🌅</td></tr>
+          <tr><td>Τέλος δουλειάς</td><td>κάποια στιγμή</td></tr>
+          <tr><td>Ύπνος (ακόμα και νωρίς)</td><td>23:00 😴</td></tr>
+          <tr class="total"><td>Διαθέσιμος χρόνος για θέατρο</td><td>ΑΡΚΕΤΟΣ</td></tr>
+        </table>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-act>Όχι, προλαβαίνω άνετα 💪</button>
+        <button class="btn" data-wrong="sleep">Ναι, κοιμάμαι με τις κότες 🐔</button>
+      </div>
+      <div class="feedback"><b>✓ Υπέροχα.</b> Και αν νυστάξεις, στο θέατρο υπάρχουν αναπαυτικές καρέκλες. (Αλλά μην κοιμηθείς, θα σε σκουντήσουμε.)
+        <button class="btn primary" data-next>Επόμενο εύρημα →</button></div>
+    </section>
+
+    <!-- 5: PIZZA + CAR -->
+    <section class="screen" data-label="Εύρημα 5/6">
+      <div class="kicker">Εύρημα #5 · Πιτσαρία &amp; Μεταφορές</div>
+      <h2>Μετά τον αγώνα πήγαμε για πίτσα και μας γύρισες με το αμάξι σου. Τι μας είχες τάξει;</h2>
+      <div class="exhibit">
+        <div class="lbl">Τεκμήριο Δ · Απόδειξη βραδιάς</div>
+        <div class="receipt">
+          <div class="c">🍕 ΠΙΤΣΑΡΙΑ «ΤΗΣ ΝΙΚΗΣ»</div><hr>
+          <div class="l"><span>Πίτσες</span><span>✔</span></div>
+          <div class="l"><span>Κουβεντούλα</span><span>✔</span></div>
+          <div class="l"><span>Μεταφορά με το αμάξι σου</span><span>✔ 🚗</span></div>
+          <div class="l"><span>Θέατρο (υπόσχεση)</span><span class="bad">ΕΚΚΡΕΜΕΙ</span></div><hr>
+          <div class="l"><b>ΣΥΝΟΛΟ ΟΦΕΙΛΗΣ</b><b class="bad">1 × 🎭</b></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-act>«Θα κανονίσω να πάμε όλοι θέατρο!» 🎭</button>
+        <button class="btn" data-wrong="ghost">«Δεν είπα τίποτα για θέατρο»</button>
+        <button class="btn" data-wrong="runaway" data-taunt="Ήταν πολλοί οι μάρτυρες στο αμάξι. 🚗|Η κουβέντα καταγράφηκε στα πρακτικά.|Ούτε το αμάξι σου δεν το πιστεύει αυτό.">«Δεν θυμάμαι, οδηγούσα»</button>
+      </div>
+      <div class="feedback"><b>✓ Ακριβώς.</b> Η δήλωση επιβεβαιώθηκε από όλους τους επιβάτες. Ευχαριστούμε και για τη μεταφορά, παρεμπιπτόντως. 🚗💨
+        <button class="btn primary" data-next>Τελευταίο εύρημα →</button></div>
+    </section>
+
+    <!-- 6: AUDIT OPINION -->
+    <section class="screen" data-label="Εύρημα 6/6">
+      <div class="kicker">Εύρημα #6 · Ισολογισμός Υποσχέσεων</div>
+      <h2>Εσύ είσαι η ειδικός. Ποια είναι η γνώμη του ελεγκτή;</h2>
+      <div class="exhibit">
+        <div class="lbl">Τεκμήριο Ε · Κατάσταση υποσχέσεων 2026</div>
+        <table class="ledger">
+          <tr><td>Υποσχέσεις που δόθηκαν</td><td>1 🎭</td></tr>
+          <tr><td>Υποσχέσεις που εκπληρώθηκαν</td><td>0</td></tr>
+          <tr><td>Instagram που ανταλλάχθηκαν</td><td>0 📵</td></tr>
+          <tr class="total"><td>Υπόλοιπο</td><td>−1 ΘΕΑΤΡΟ</td></tr>
+        </table>
+      </div>
+      <div class="btns">
+        <button class="btn primary" data-act>Γνώμη με επιφύλαξη: χρωστάω ένα θέατρο ✍️</button>
+        <button class="btn" data-wrong="stamp">Γνώμη χωρίς επιφύλαξη: όλα τέλεια</button>
+        <button class="btn" data-wrong="runaway" data-taunt="Δεν υπάρχει επόμενο quarter. Η προθεσμία είναι τώρα. 📅|Το deadline δεν μετακινείται. Το κουμπί όμως ναι.|Busy season; Και το θέατρο έχει busy season.">Θα το δούμε το επόμενο quarter</button>
+      </div>
+      <div class="feedback"><b>✓ Επαγγελματική κρίση: άψογη.</b> Η διόρθωση του ευρήματος απαιτεί ένα <b>σχέδιο δράσης</b>. Αλλά πρώτα, μία τελευταία ερώτηση…
+        <button class="btn primary" data-next>Τελικό ερώτημα →</button></div>
+    </section>
+
+    <!-- 7: FINAL QUESTION -->
+    <section class="screen" data-label="Τελικό ερώτημα">
+      <div class="kicker">Τελικό ερώτημα</div>
+      <h1>Λοιπόν… θα το κανονίσουμε επιτέλους; 🎭</h1>
+      <p>Χωρίς πίεση. Απλώς υπάρχει μόνο μία σωστή απάντηση.</p>
+      <div class="btns">
+        <button class="btn primary" id="finalYes" data-act>ΝΑΙ! 🎉</button>
+        <button class="btn" id="finalNo">Όχι</button>
+      </div>
+      <div class="feedback"><b>✓ Ήξερα ότι θα συμφωνούσες!</b> Πάμε να κλείσουμε τις λεπτομέρειες. 🥳
+        <button class="btn primary" data-next>Στο σχέδιο δράσης →</button></div>
+    </section>
+
+    <!-- 8: FORM -->
+    <section class="screen" data-label="Σχέδιο δράσης">
+      <div class="kicker">Σχέδιο Δράσης · Action Plan</div>
+      <h2>Ως υπεύθυνη για τη διόρθωση του ευρήματος, συμπλήρωσε τα παρακάτω:</h2>
+
+      <div class="field">
+        <span class="q">1. Τι κάνουμε;</span>
+        <div class="chips" data-name="activity">
+          <button class="chip on" type="button">🎭 Θέατρο (όπως έταξες)</button>
+          <button class="chip" type="button">🍕 Πίτσα, το sequel</button>
+          <button class="chip" type="button">🍸 Ποτό</button>
+          <button class="chip" type="button">☕ Καφές στις 6:30 π.μ. (για σένα μεσημέρι)</button>
+          <button class="chip" type="button">🏐 Έρχεσαι σε αγώνα μας (για γούρι)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">2. Ποιοι;</span>
+        <div class="chips" data-name="company">
+          <button class="chip" type="button">👯 Όλη η παρέα, όπως έταξες</button>
+          <button class="chip" type="button">🙋 Οι δυο μας</button>
+          <button class="chip" type="button">🤷‍♀️ Θα δείξει</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">3. Πότε;</span>
+        <div class="hint">Τα Χριστούγεννα είναι ιδανική περίοδος για θέατρο. Απλώς λέω. 🎄</div>
+        <div class="row2">
+          <input type="date" id="fDate" aria-label="Ημερομηνία">
+          <input type="time" id="fTime" aria-label="Ώρα">
+        </div>
+        <div class="chips" data-name="timeQuick" style="margin-top:8px">
+          <button class="chip" type="button" data-time="19:00">19:00</button>
+          <button class="chip" type="button" data-time="20:00">20:00</button>
+          <button class="chip" type="button" data-time="21:00">21:00</button>
+          <button class="chip" type="button" data-time="06:00">🌅 06:00 (early bird edition)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fPlace">4. Πού; <span class="small">(αν έχεις ιδέα)</span></label>
+        <input type="text" id="fPlace" placeholder="π.χ. ένα θέατρο της επιλογής σου" maxlength="200">
+      </div>
+
+      <div class="field">
+        <label for="fIg">5. Το Instagram σου</label>
+        <div class="hint">Για να μη χρειαστεί να φτιάξω δεύτερο παιχνίδι. Πίστεψέ με, μπορώ. 😏</div>
+        <div class="at"><span>@</span><input type="text" id="fIg" placeholder="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60"></div>
+        <input type="tel" id="fPhone" placeholder="…ή κινητό, αν είσαι old school 📞" style="margin-top:8px" maxlength="30">
+      </div>
+
+      <div class="field">
+        <label for="fNotes">6. Σχόλια ελεγκτή <span class="small">(προαιρετικά)</span></label>
+        <textarea id="fNotes" placeholder="Παρατηρήσεις, ενστάσεις, παράπονα για το παιχνίδι…" maxlength="1000"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn cancel" data-wrong="runaway" data-taunt="Η ακύρωση δεν είναι διαθέσιμη στην περιοχή σου. 🌍|Error 403: Η ακύρωση απαγορεύεται.|Είχαμε πει: κανόνας 1.">Ακύρωση</button>
+        <button class="btn primary" id="submitBtn">Υπογραφή &amp; Υποβολή ✍️</button>
+      </div>
+    </section>
+
+    <!-- 9: DONE -->
+    <section class="screen" data-label="Ολοκληρώθηκε">
+      <div style="text-align:center"><div class="bigstamp">ΕΓΚΡΙΘΗΚΕ ✓</div></div>
+      <h1 style="text-align:center">Ο έλεγχος ολοκληρώθηκε! 🎉</h1>
+      <p style="text-align:center">Το εύρημα διορθώνεται. Η ομάδα βόλεϊ αναπνέει ξανά.</p>
+      <div class="summary" id="summary"></div>
+      <p class="small" id="attemptsLine" style="text-align:center; margin-top:14px"></p>
+      <div class="warn" id="sendFail" style="display:none">
+        <b>Ωχ, το σύστημα κόλλησε 😅</b>
+        <p class="small" style="margin:.4em 0 10px">Η απάντηση δεν στάλθηκε αυτόματα. Πάτα το κουμπί και στείλε μου την απευθείας:</p>
+        <button class="btn primary" id="shareBtn" style="width:100%">Αποστολή απάντησης 📤</button>
+      </div>
+      <p style="text-align:center; margin-top:18px" id="signoff"></p>
+    </section>
+
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   ΡΥΘΜΙΣΕΙΣ: άλλαξε μόνο αυτά
+   ===================================================================== */
+const CONFIG = {
+  // Το URL του Google Apps Script Web App (τελειώνει σε /exec)
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbxTTFn8fwBiNu4gFRq9Jc_LmU0XwD3NarBI7tggy3Y7Wuz7vknnyrX9uwomRrR41cPP/exec",
+  // Το όνομά σου, για την υπογραφή στο τέλος
+  FROM: "Γιώργος",
+  // Το όνομά της (προαιρετικό). Αν μείνει κενό, γράφει απλώς «Γεια σου!»
+  HER_NAME: "",
+};
+/* ===================================================================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const screens = $$('.screen');
+const FORM = 8, DONE = 9;
+let current = 0, wrongAttempts = 0;
+const floaters = [];
+
+if (CONFIG.HER_NAME) $('#hello').textContent = `Γεια σου, ${CONFIG.HER_NAME}!`;
+
+/* ---------- navigation ---------- */
+function show(i) {
+  floaters.splice(0).forEach(f => f.remove());
+  screens.forEach((s, k) => s.classList.toggle('active', k === i));
+  current = i;
+  $('#stepLbl').textContent = screens[i].dataset.label;
+  $('#barFill').style.width = (i / DONE * 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, ms = 2200) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
+const TAUNTS = [
+  'Ουπς! Γλίστρησε 🫢', 'Αυτή η απάντηση δεν πέρασε τον έλεγχο.', 'Ούτε στο μπάσκετ τόσο άστοχο σουτ 🏀',
+  'Λάθος κουμπί. Δοκίμασε το άλλο 😇', 'Ο ελεγκτής το είδε αυτό 👀', 'Material misstatement detected ⚠️',
+  'Σχεδόν! (όχι)', 'Ξύπνα νωρίτερα για να το πιάσεις ⏰'
+];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function taunt(btn) {
+  const own = btn?.dataset.taunt ? btn.dataset.taunt.split('|') : [];
+  toast(pick(own.length && Math.random() < .7 ? own : TAUNTS));
+}
+
+/* ---------- wrong-answer plumbing ---------- */
+// Calls handler on hover (mouse) / tap / click, debounced. Wrong buttons never advance anything.
+function bindAttempt(btn, handler, { hover = true } = {}) {
+  let last = 0;
+  const go = e => {
+    if (e.cancelable && e.type !== 'pointerenter') e.preventDefault();
+    const now = Date.now();
+    if (now - last < 450) return;
+    last = now;
+    handler(e);
+  };
+  if (hover) btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(e); });
+  btn.addEventListener('pointerdown', go);
+  btn.addEventListener('click', go);
+  btn.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  btn.tabIndex = -1;
+}
+const countWrong = () => { wrongAttempts++; };
+
+function overlaps(x, y, w, h, r, pad) {
+  return x < r.right + pad && x + w > r.left - pad && y < r.bottom + pad && y + h > r.top - pad;
+}
+function flee(btn, e) {
+  if (!btn.classList.contains('floating')) {
+    const r = btn.getBoundingClientRect();
+    const ph = document.createElement('div');
+    ph.className = 'ph'; ph.style.height = r.height + 'px';
+    btn.parentNode.insertBefore(ph, btn);
+    btn.style.left = r.left + 'px'; btn.style.top = r.top + 'px';
+    document.body.appendChild(btn);
+    btn.classList.add('floating');
+    floaters.push(btn);
+    void btn.offsetWidth;
+  }
+  const vw = innerWidth, vh = innerHeight, bw = btn.offsetWidth, bh = btn.offsetHeight;
+  const px = e && e.clientX != null ? e.clientX : vw / 2;
+  const py = e && e.clientY != null ? e.clientY : vh / 2;
+  const avoid = $$('.screen.active [data-act], .screen.active #submitBtn, .screen.active #finalYes').map(b => b.getBoundingClientRect());
+  let x, y, tries = 0;
+  do {
+    x = 10 + Math.random() * Math.max(1, vw - bw - 20);
+    y = 60 + Math.random() * Math.max(1, vh - bh - 140);
+    tries++;
+  } while (tries < 60 && (Math.hypot(x + bw / 2 - px, y + bh / 2 - py) < Math.min(170, vw / 2.6) || avoid.some(r => overlaps(x, y, bw, bh, r, 12))));
+  btn.style.left = x + 'px'; btn.style.top = y + 'px';
+}
+
+const behaviours = {
+  runaway(btn) {
+    bindAttempt(btn, e => { countWrong(); flee(btn, e); taunt(btn); });
+  },
+  shrink(btn) {
+    let s = 1, n = 0;
+    bindAttempt(btn, () => {
+      if (n >= 5) return;
+      countWrong(); n++; s *= .74;
+      btn.style.transform = `scale(${s})`;
+      if (n >= 5) { btn.classList.add('poof'); setTimeout(() => btn.style.visibility = 'hidden', 420); toast(btn.dataset.end || 'Εξαφανίστηκε!', 2800); }
+      else toast(['Μικραίνει… όπως και τα επιχειρήματά σου 🤏', 'Κάτι συρρικνώνεται εδώ…', 'Ακόμα μικρότερο. Ενδιαφέρον.', 'Σχεδόν αόρατο πια 🔍'][n - 1]);
+    });
+  },
+  sleep(btn) {
+    let n = 0;
+    bindAttempt(btn, () => {
+      countWrong(); n++;
+      if (n === 1) { btn.textContent = 'Zzz… 😴'; btn.classList.add('sleepy'); toast('Η απάντηση αποκοιμήθηκε. Ξύπνησε κι αυτή νωρίς.'); }
+      else if (n === 2) { btn.classList.add('fall'); toast('…και έπεσε από την κούραση. 💤', 2600); }
+    });
+  },
+  swap(btn) {
+    let swappedAt = 0;
+    bindAttempt(btn, () => {
+      if (!swappedAt) {
+        countWrong(); swappedAt = Date.now();
+        btn.innerHTML = 'Βόλεϊ 🏐 <span class="small" style="color:inherit;opacity:.8">(αυτόματη διόρθωση)</span>';
+        btn.classList.add('primary', 'wiggle');
+        toast('Αυτόματη διόρθωση: 🏀 → 🏐');
+      } else if (Date.now() - swappedAt > 700) {
+        correct(btn);
+      }
+    });
+  },
+  stamp(btn) {
+    let done = false;
+    bindAttempt(btn, () => {
+      countWrong();
+      if (!done) {
+        done = true; btn.classList.add('rejected');
+        const s = document.createElement('span'); s.className = 'stamp'; s.textContent = 'ΑΠΟΡΡΙΦΘΗΚΕ';
+        btn.appendChild(s);
+        toast('Κανένας ισολογισμός με −1 θέατρο δεν είναι «τέλειος». 📉', 2800);
+      } else {
+        btn.classList.remove('wiggle'); void btn.offsetWidth; btn.classList.add('wiggle');
+        toast('Έχει ήδη απορριφθεί. Μην επιμένεις. 🙅');
+      }
+    });
+  },
+  ghost(btn) {
+    let n = 0;
+    bindAttempt(btn, () => {
+      countWrong(); n++;
+      if (n === 1) { btn.innerHTML = '❌ Ψευδής δήλωση'; btn.classList.add('rejected'); toast('Ο ανιχνευτής ψεύδους χτύπησε 🚨'); }
+      else { btn.classList.add('ghosting'); toast('Εξαφανίστηκε. Όπως ακριβώς και το θέατρο. 👻', 2600); }
+    });
+  },
+};
+$$('[data-wrong]').forEach(b => behaviours[b.dataset.wrong](b));
+
+/* ---------- final "No" ---------- */
+(() => {
+  const no = $('#finalNo'), yes = $('#finalYes');
+  const texts = ['Όχι', 'Σίγουρα;', 'Ξανασκέψου το 🤔', 'Η ομάδα χάνει χωρίς εσένα 🏐', 'Θα το κλιμακώσω στον partner', 'Το θέατρο σε περιμένει 🎭', 'Ούτε στο busy season τόση άρνηση', 'Τελευταία ευκαιρία…', 'Εντάξει, το κουμπί παραιτήθηκε'];
+  let k = 0, converted = 0;
+  bindAttempt(no, e => {
+    if (converted) { if (Date.now() - converted > 700) correct(no); return; }
+    if (k >= texts.length - 1) { flee(no, e); return; }
+    countWrong(); k++;
+    const fs = Math.min(16 + k * 3.2, 40);
+    yes.style.fontSize = fs + 'px'; yes.style.padding = `${14 + k * 2.5}px 18px`;
+    if (k < texts.length - 1) { no.textContent = texts[k]; flee(no, e); }
+    else {
+      no.textContent = texts[texts.length - 1]; flee(no, e);
+      setTimeout(() => { no.textContent = 'Ναι (αναγκαστικά) 🙃'; no.classList.add('primary'); converted = Date.now(); }, 1100);
+    }
+  });
+})();
+
+/* ---------- correct answers ---------- */
+function correct(btn) {
+  const sc = screens[current];
+  if (sc.dataset.answered) return;
+  sc.dataset.answered = '1';
+  const r = btn.getBoundingClientRect();
+  floaters.splice(0).forEach(f => f.remove());
+  btn.classList.add('right');
+  confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+  const fb = $('.feedback', sc);
+  setTimeout(() => {
+    if (fb) { $('.btns', sc).style.display = 'none'; fb.classList.add('show'); }
+    else show(current + 1);
+  }, 550);
+}
+$$('[data-act]').forEach(b => b.addEventListener('click', () => correct(b)));
+$$('[data-next]').forEach(b => b.addEventListener('click', () => show(current + 1)));
+
+/* ---------- form ---------- */
+const state = { activity: '🎭 Θέατρο (όπως έταξες)', company: '' };
+$$('.chips').forEach(group => {
+  const name = group.dataset.name;
+  $$('.chip', group).forEach(c => c.addEventListener('click', () => {
+    $$('.chip', group).forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    if (name === 'timeQuick') {
+      $('#fTime').value = c.dataset.time;
+      if (c.dataset.time === '06:00') toast('Τολμηρό. Σεβαστό. 🌅');
+    } else state[name] = c.textContent.trim();
+    if (c.textContent.includes('6:30')) toast('Για σένα είναι ήδη μεσημέρι ☀️');
+  }));
+});
+$('#fTime').addEventListener('input', () => $$('[data-name=timeQuick] .chip').forEach(x => x.classList.remove('on')));
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+$('#fDate').min = today.toISOString().slice(0, 10);
+
+function buildData() {
+  return {
+    activity: state.activity,
+    company: state.company,
+    date: $('#fDate').value,
+    time: $('#fTime').value,
+    place: $('#fPlace').value.trim(),
+    instagram: $('#fIg').value.trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''),
+    phone: $('#fPhone').value.trim(),
+    comments: $('#fNotes').value.trim(),
+    wrongAttempts,
+    submittedAt: new Date().toISOString(),
+  };
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('el-GR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+function summaryText(d) {
+  return [
+    '🎭 Απάντηση στο «Έλεγχο Ανεκπλήρωτων Υποσχέσεων»',
+    `Τι: ${d.activity}`, d.company && `Ποιοι: ${d.company}`,
+    `Πότε: ${fmtDate(d.date)}${d.time ? ' στις ' + d.time : ''}`,
+    d.place && `Πού: ${d.place}`, d.instagram && `Instagram: @${d.instagram}`, d.phone && `Κινητό: ${d.phone}`,
+    d.comments && `Σχόλια: ${d.comments}`,
+  ].filter(Boolean).join('\n');
+}
+
+$('#submitBtn').addEventListener('click', async () => {
+  const d = buildData();
+  if (!d.date) { toast('Λείπει η ημερομηνία. Κανένας έλεγχος δεν κλείνει χωρίς deadline. 📅', 2800); $('#fDate').focus(); return; }
+  if (!d.instagram && !d.phone) { toast('Instagram ή κινητό, αλλιώς φτιάχνω δεύτερο παιχνίδι. Δεν το θες αυτό. 😏', 3200); $('#fIg').focus(); return; }
+  const btn = $('#submitBtn');
+  btn.disabled = true; btn.textContent = 'Υποβολή… ⏳';
+  try { localStorage.setItem('audit_answer', JSON.stringify(d)); } catch (_) {}
+  let ok = false;
+  if (CONFIG.SHEET_URL) {
+    try {
+      const res = await fetch(CONFIG.SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+      const out = await res.json();
+      ok = !!(out && out.ok);
+    } catch (_) { ok = false; }
+  }
+  renderDone(d, ok);
+  show(DONE);
+  setTimeout(() => { confetti(innerWidth / 2, innerHeight / 3, 220); }, 250);
+});
+
+function renderDone(d, ok) {
+  const rows = [
+    ['Τι', d.activity], ['Ποιοι', d.company], ['Πότε', fmtDate(d.date) + (d.time ? ` · ${d.time}` : '')],
+    ['Πού', d.place], ['Instagram', d.instagram && '@' + d.instagram], ['Κινητό', d.phone],
+  ].filter(r => r[1]);
+  const box = $('#summary'); box.innerHTML = '';
+  rows.forEach(([k, v]) => {
+    const l = document.createElement('div'); l.className = 'l';
+    const a = document.createElement('span'); a.textContent = k;
+    const b = document.createElement('span'); b.textContent = v;
+    l.append(a, b); box.append(l);
+  });
+  $('#attemptsLine').textContent = wrongAttempts
+    ? `Προσπάθειες να πατήσεις λάθος κουμπί: ${wrongAttempts}. Τις καταγράψαμε όλες. 😌`
+    : 'Μηδέν προσπάθειες για λάθος κουμπί. Υποδειγματική συνεργασία! 🏅';
+  $('#signoff').textContent = `Τα λέμε σύντομα! — ${CONFIG.FROM} (και η ομάδα βόλεϊ, που σε χρειάζεται 🏐)`;
+  if (!ok) {
+    $('#sendFail').style.display = 'block';
+    $('#shareBtn').onclick = async () => {
+      const text = summaryText(d);
+      if (navigator.share) { try { await navigator.share({ text }); return; } catch (_) {} }
+      try { await navigator.clipboard.writeText(text); toast('Αντιγράφηκε! Στείλ’ το μου όπου θες 📋', 2800); }
+      catch (_) { prompt('Αντίγραψε και στείλε μου αυτό:', text); }
+    };
+  }
+}
+
+/* ---------- confetti ---------- */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let parts = [], raf = 0;
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+addEventListener('resize', () => {
+  resize();
+  floaters.forEach(b => {
+    b.style.left = Math.min(parseFloat(b.style.left), innerWidth - b.offsetWidth - 10) + 'px';
+    b.style.top = Math.min(parseFloat(b.style.top), innerHeight - b.offsetHeight - 10) + 'px';
+  });
+});
+resize();
+const COLORS = ['#d9481f', '#f2b632', '#16875a', '#2459c9', '#1c2230', '#ff8fab'];
+function confetti(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, r: 4 + Math.random() * 5, c: pick(COLORS), rot: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 90 + Math.random() * 50 });
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 30);
+  parts.forEach(p => {
+    p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, p.life / 30);
+    cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore();
+  });
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+  if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+}
+
+show(0);
+</script>
+</body>
+</html>
