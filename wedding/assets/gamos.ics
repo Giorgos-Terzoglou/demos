@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding//Invitation//EL
+BEGIN:VEVENT
+UID:gamos-20270702@invitation
+DTSTAMP:20261225T200000Z
+DTSTART:20270702T153000Z
+DURATION:PT1H
+SUMMARY:Γάμος Παναγιώτη & Μαριάννας
+LOCATION:Ιερός Ναός Μεταμορφώσεως του Σωτήρος\, Ν. Ρύσιο
+DESCRIPTION:Θα ακολουθήσει δεξίωση στο Polis Convention Center
+END:VEVENT
+END:VCALENDAR
